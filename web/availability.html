@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Slot Availability - Smart Parking Lot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="availability-page">
+  <header>
+    <h1>Smart Parking Lot</h1>
+  </header>
+
+  <main>
+    <nav class="screen-nav">
+      <a class="back-link" href="index.html">&larr; Home</a>
+    </nav>
+
+    <h2>Check Slot Availability</h2>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <div class="type-options" role="group" aria-label="Vehicle type">
+      <button type="button" class="type-btn" data-type="Bike">Bike</button>
+      <button type="button" class="type-btn" data-type="Car">Car</button>
+      <button type="button" class="type-btn" data-type="Truck">Truck</button>
+    </div>
+
+    <p id="typeHint" class="hint">Select a vehicle type to see its slots.</p>
+
+    <div class="lot-layout">
+      <div class="lot-area">
+        <div id="selectedVehicleArt" class="selected-vehicle-art hidden" aria-hidden="true"></div>
+        <div id="slotGrid" class="bays-row hidden"></div>
+        <div class="lot-legend">
+          <span><span class="legend-dot mint"></span> Available</span>
+          <span><span class="legend-dot grey"></span> Occupied</span>
+          <span><span class="legend-dot dark"></span> Selected &#10003;</span>
+        </div>
+      </div>
+
+      <form id="bookForm" class="card booking-panel hidden">
+        <h3>Confirm booking</h3>
+        <p id="selectedSlotText" class="selected-bay">Selected bay: none</p>
+        <p id="selectedRateText" class="selected-rate">Hourly rate: &mdash;</p>
+
+        <div id="durationPicker">
+          <span class="duration-label">Select duration (default 1 hour):</span>
+          <div class="duration-options" role="group" aria-label="Booking duration">
+            <button type="button" class="duration-btn" data-hours="1">1 hr <span class="duration-price" data-price-hours="1">₹10</span></button>
+            <button type="button" class="duration-btn" data-hours="2">2 hrs <span class="duration-price" data-price-hours="2">₹20</span></button>
+            <button type="button" class="duration-btn" data-hours="3">3 hrs <span class="duration-price" data-price-hours="3">₹30</span></button>
+            <button type="button" class="duration-btn" data-hours="4">4 hrs <span class="duration-price" data-price-hours="4">₹40</span></button>
+            <button type="button" class="duration-btn" id="moreHoursBtn">More hours</button>
+          </div>
+          <div id="customDurationRow" class="hidden">
+            <label for="customHours">Custom hours</label>
+            <input id="customHours" type="number" min="1" step="1" placeholder="Enter whole number of hours">
+          </div>
+          <p id="estimatedTotalText" class="estimated-total">Estimated total: ₹10</p>
+        </div>
+
+        <label for="parkNumber">Registration Number</label>
+        <input id="parkNumber" type="text" placeholder="e.g. KA01AB1234" required>
+        <button id="confirmBtn" type="button" disabled>Confirm Booking</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

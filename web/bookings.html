@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Bookings - Smart Parking Lot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Smart Parking Lot</h1>
+  </header>
+
+  <main>
+    <nav class="screen-nav">
+      <a class="back-link" href="index.html">&larr; Home</a>
+    </nav>
+
+    <h2>Your Bookings</h2>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+    <div id="receipt" class="receipt"></div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" id="tabOngoing" class="tab active">Ongoing Sessions</button>
+      <button type="button" id="tabPrevious" class="tab">Previous Bookings</button>
+    </div>
+
+    <section id="panelOngoing">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Registration No.</th>
+              <th>Vehicle Type</th>
+              <th>Slot ID</th>
+              <th>Entry Time</th>
+              <th>Booked Duration</th>
+              <th>Estimated Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ongoingBody">
+            <tr><td colspan="7">No ongoing sessions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panelPrevious" class="hidden">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Registration No.</th>
+              <th>Vehicle Type</th>
+              <th>Slot ID</th>
+              <th>Entry Time</th>
+              <th>Exit Time</th>
+              <th>Duration</th>
+              <th>Fee</th>
+            </tr>
+          </thead>
+          <tbody id="previousBody">
+            <tr><td colspan="7">No previous bookings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
