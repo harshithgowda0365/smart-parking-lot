@@ -1,0 +1,456 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f2f5f9;
+  color: #1c2733;
+}
+
+header {
+  background: #14532d;
+  color: #fff;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+header h1 { margin: 0 0 6px; }
+header p { margin: 0; opacity: 0.9; }
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+section { margin-top: 28px; }
+section h2 { margin: 0 0 12px; }
+
+.message {
+  display: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-weight: bold;
+}
+.message.success { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.message.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+.slot-group {
+  background: #e8f0e9;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.slot-group > h3 { margin: 0 0 12px; color: #14532d; }
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.slot-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  border-top: 6px solid #16a34a;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+.slot-card.occupied { border-top-color: #dc2626; }
+.slot-card h3 { margin: 0 0 8px; }
+.slot-card p { margin: 4px 0; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #fff;
+  background: #16a34a;
+}
+.badge.occupied { background: #dc2626; }
+
+.forms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card h2 { margin-top: 0; }
+
+label { font-weight: bold; font-size: 14px; }
+
+input, select {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+  width: 100%;
+}
+
+button {
+  margin-top: 8px;
+  padding: 11px;
+  border: none;
+  border-radius: 6px;
+  background: #14532d;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #166534; }
+
+.receipt {
+  display: none;
+  margin-top: 12px;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.receipt.show { display: block; }
+
+.table-wrap { overflow-x: auto; background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+th { background: #14532d; color: #fff; }
+
+footer { text-align: center; color: #64748b; font-size: 13px; padding: 16px; }
+
+/* --- Home / navigation / tabs (multi-screen update) --- */
+.hidden { display: none !important; }
+
+.home-options {
+  display: grid;
+  gap: 16px;
+  max-width: 480px;
+  margin: 48px auto;
+}
+
+.big-option {
+  display: block;
+  background: #fff;
+  color: #14532d;
+  text-align: center;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 22px;
+  border-radius: 10px;
+  border-top: 6px solid #16a34a;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+.big-option:hover { background: #f0fdf4; }
+
+.screen-nav { margin-bottom: 8px; }
+
+.back-link {
+  display: inline-block;
+  background: #14532d;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 9px 16px;
+  border-radius: 6px;
+}
+.back-link:hover { background: #166534; }
+
+.type-options { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.type-btn { flex: 1; min-width: 140px; margin-top: 0; background: #e2e8f0; color: #1c2733; }
+.type-btn:hover { background: #cbd5e1; }
+.type-btn.active { background: #14532d; color: #fff; }
+
+.hint { color: #475569; }
+
+button.slot-btn {
+  background: #fff;
+  color: #1c2733;
+  margin-top: 0;
+  width: 100%;
+  text-align: left;
+  font-weight: normal;
+  cursor: pointer;
+}
+button.slot-btn:hover { background: #f0fdf4; }
+button.slot-btn:disabled { cursor: not-allowed; opacity: 0.75; }
+button.slot-btn.selected { outline: 3px solid #14532d; border-top-color: #14532d; }
+
+#bookForm { max-width: 480px; margin-top: 20px; }
+#bookForm h3 { margin-top: 0; }
+
+.tabs { display: flex; gap: 12px; margin: 18px 0; flex-wrap: wrap; }
+.tab { margin-top: 0; background: #e2e8f0; color: #1c2733; flex: 1; min-width: 180px; }
+.tab:hover { background: #cbd5e1; }
+.tab.active { background: #14532d; color: #fff; }
+
+.checkout-btn { margin-top: 0; padding: 8px 14px; font-size: 14px; }
+
+/* --- Duration picker (Confirm Booking panel) --- */
+#durationPicker { margin: 12px 0 16px; }
+.duration-label { font-weight: bold; font-size: 14px; display: block; margin-bottom: 8px; }
+.duration-options { display: flex; gap: 8px; flex-wrap: wrap; }
+.duration-btn {
+  margin-top: 0;
+  background: #e2e8f0;
+  color: #1c2733;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+.duration-btn:hover { background: #cbd5e1; }
+.duration-btn.active { background: #14532d; color: #fff; }
+.duration-price { font-weight: bold; }
+#customDurationRow { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.estimated-total { font-weight: bold; color: #14532d; margin: 10px 0 0; }
+
+/* --- Parking bays mockup layout (slot-selection screen) --- */
+body.availability-page { background: #ffffff; }
+body.availability-page main { max-width: 1150px; }
+
+.lot-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.bays-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 3px solid #14532d;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+button.bay {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  border-right: 3px solid #14532d;
+  padding: 14px 8px;
+  min-height: 205px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative;
+  font: inherit;
+  text-align: center;
+}
+button.bay:last-child { border-right: 0; }
+button.bay.available { background: #d9fbe8; color: #14532d; }
+button.bay.available:hover { background: #bbf7d0; }
+button.bay.occupied { background: #e5e7eb; color: #6b7280; cursor: not-allowed; }
+button.bay.occupied:hover { background: #e5e7eb; }
+button.bay.selected { background: #14532d; color: #ffffff; }
+button.bay.selected:hover { background: #14532d; }
+
+.bay-id { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+.bay-vehicle img { width: 134px; max-width: 100%; height: auto; display: block; }
+button.bay.occupied .bay-vehicle { opacity: 0.55; filter: grayscale(1); }
+.bay-rate { font-size: 13px; font-weight: 700; }
+.bay-vehicle-no { font-size: 11px; font-weight: 700; }
+button.bay.occupied .badge { background: #6b7280; }
+
+.bay-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #14532d;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+button.bay.selected .bay-check { display: flex; }
+
+.lot-legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: #374151; }
+.legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; border: 1px solid #9ca3af; vertical-align: -1px; }
+.legend-dot.mint { background: #a7f3d0; }
+.legend-dot.grey { background: #d1d5db; }
+.legend-dot.dark { background: #14532d; }
+
+.booking-panel {
+  background: #ffffff;
+  border: 2px solid #14532d;
+  position: sticky;
+  top: 16px;
+}
+.lot-layout #bookForm { max-width: none; margin-top: 0; }
+.selected-bay { font-weight: 800; font-size: 17px; margin: 0; }
+.selected-rate { margin: 0; color: #14532d; font-weight: 700; }
+
+/* Mobile: booking panel stacks below the parking bays */
+@media (max-width: 900px) {
+  .lot-layout { grid-template-columns: 1fr; }
+  .booking-panel { position: static; }
+}
+@media (max-width: 640px) {
+  .bays-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  button.bay { min-height: 172px; border-bottom: 3px solid #14532d; }
+  .bay-vehicle img { width: 104px; }
+}
+
+/* === Redesign: off-white / forest green / pale sage === */
+:root {
+  --page-bg: #F8F8F5;
+  --card-bg: #ffffff;
+  --forest: #075332;
+  --sage: #E3EFE4;
+  --ink: #17201C;
+  --thin-border: #d7e3d8;
+}
+
+body, body.availability-page {
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+header {
+  background: #ffffff;
+  color: var(--forest);
+  border-bottom: 1px solid var(--thin-border);
+  text-align: left;
+  padding: 18px 24px;
+}
+header h1 { color: var(--forest); font-weight: 800; margin: 0; }
+
+main { max-width: 1150px; }
+h1, h2, h3 { color: var(--ink); font-weight: 800; }
+
+button { background: var(--forest); border-radius: 10px; }
+button:hover { background: #05402a; }
+
+.card, .table-wrap {
+  background: var(--card-bg);
+  border: 1px solid var(--thin-border);
+  border-radius: 16px;
+}
+input, select { border-color: #cfdccf; border-radius: 10px; color: var(--ink); }
+th { background: var(--forest); }
+.back-link { background: var(--forest); border-radius: 10px; }
+
+.type-btn, .tab {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid #cfdccf;
+  border-radius: 12px;
+}
+.type-btn:hover, .tab:hover { background: var(--sage); }
+.type-btn.active, .tab.active { background: var(--forest); color: #ffffff; border-color: var(--forest); }
+.duration-btn.active { background: var(--forest); }
+
+/* Home banner + option cards */
+.home-banner {
+  background: var(--sage);
+  border: 1px solid #cfdccf;
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  align-items: center;
+}
+.banner-text h2 { font-size: 34px; margin: 0 0 8px; }
+.banner-text p { margin: 0; font-size: 17px; color: #33473b; }
+.banner-vehicles {
+  color: var(--forest);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 10px;
+  border-bottom: 4px solid var(--forest);
+  padding: 0 8px;
+}
+.banner-vehicles-img { width: 100%; height: auto; display: block; }
+
+.home-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: none;
+  margin: 20px 0 0;
+}
+.big-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid var(--thin-border);
+  border-radius: 16px;
+  border-top: 1px solid var(--thin-border);
+  padding: 26px;
+  text-align: left;
+  box-shadow: 0 1px 4px rgba(23,32,28,0.08);
+}
+.big-option:hover { background: #ffffff; border-color: var(--forest); }
+.option-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--sage);
+  color: var(--forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.option-icon svg { width: 32px; height: 32px; }
+.option-text { font-size: 20px; font-weight: 800; color: var(--ink); }
+.option-arrow { margin-left: auto; color: var(--forest); font-size: 28px; font-weight: 800; }
+
+/* Slot picker: selected vehicle above bays, recolored states */
+.selected-vehicle-art {
+  background: var(--sage);
+  border: 1px solid #cfdccf;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: var(--forest);
+}
+.preview-vehicle-img {
+  width: 300px;
+  max-width: 85%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+/* Cropped artwork stays readable on the dark-green selected bay */
+button.bay.selected .bay-vehicle { background: #ffffff; border-radius: 10px; padding: 4px 8px; }
+.bays-row { border-color: var(--forest); border-radius: 16px; }
+button.bay { border-right-color: var(--forest); }
+button.bay.available { background: var(--sage); color: var(--forest); }
+button.bay.available:hover { background: #d3e9d5; }
+button.bay.selected, button.bay.selected:hover { background: var(--forest); }
+.legend-dot.dark { background: var(--forest); }
+.booking-panel { border: 1px solid var(--thin-border); }
+.selected-rate, .estimated-total { color: var(--forest); }
+
+@media (max-width: 700px) {
+  .home-banner { grid-template-columns: 1fr; text-align: center; }
+  .home-options { grid-template-columns: 1fr; }
+}

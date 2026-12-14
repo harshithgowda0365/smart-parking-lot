@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parking Revenue Forecast</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Smart Parking Lot</h1></header>
+  <main>
+    <nav class="screen-nav"><a class="back-link" href="bookings.html">← Your Bookings</a></nav>
+    <h2>Parking Revenue Forecast</h2>
+    <p id="forecast-status" role="status">Loading forecast…</p>
+    <div class="table-wrap">
+      <table id="forecast-table" hidden>
+        <thead><tr><th>Date (India time)</th><th>Estimated revenue</th></tr></thead>
+        <tbody id="forecast-rows"></tbody>
+      </table>
+    </div>
+  </main>
+  <script type="module" src="forecast.js"></script>
+</body>
+</html>
