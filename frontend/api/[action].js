@@ -1,4 +1,4 @@
-const methods = { state: "GET", park: "POST", exit: "POST", forecast: "GET" };
+const methods = { state: "GET", park: "POST", exit: "POST", forecast: "GET", dashboard: "GET" };
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");

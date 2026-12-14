@@ -148,6 +148,52 @@ final class ParkingDatabase {
         return new State(occupied, bookings);
     }
 
+    record Activity(String slot, String event, LocalDateTime time, Long fee) {}
+    record Dashboard(Map<String, Integer> occupied, long revenue, List<Activity> activity) {}
+
+    static Dashboard dashboard() throws SQLException {
+        Map<String, Integer> occupied = new HashMap<>();
+        List<Activity> activity = new ArrayList<>();
+        try (Connection connection = connect(); Statement query = connection.createStatement()) {
+            connection.setTransactionIsolation(Connection.TRANSACTION_REPEATABLE_READ);
+            connection.setAutoCommit(false);
+            long revenue;
+            try (ResultSet rows = query.executeQuery("""
+                    select count(*) filter (where exited_at is null and slot_id like 'B%') as bikes,
+                           count(*) filter (where exited_at is null and slot_id like 'C%') as cars,
+                           count(*) filter (where exited_at is null and slot_id like 'T%') as trucks,
+                           coalesce(sum(fee), 0) as revenue
+                    from public.parking_bookings
+                    """)) {
+                rows.next();
+                occupied.put("Bike", rows.getInt("bikes"));
+                occupied.put("Car", rows.getInt("cars"));
+                occupied.put("Truck", rows.getInt("trucks"));
+                revenue = rows.getLong("revenue");
+            }
+            try (ResultSet rows = query.executeQuery("""
+                    select slot_id, event, event_time, fee from (
+                        (select id, slot_id, 'Entry' as event, entered_at as event_time, null::integer as fee
+                         from public.parking_bookings order by entered_at desc, id desc limit 8)
+                        union all
+                        (select id, slot_id, 'Exit' as event, exited_at as event_time, fee
+                         from public.parking_bookings where exited_at is not null
+                         order by exited_at desc, id desc limit 8)
+                    ) as movements
+                    order by event_time desc, id desc, event desc limit 8
+                    """)) {
+                while (rows.next()) {
+                    Integer fee = rows.getObject("fee", Integer.class);
+                    activity.add(new Activity(rows.getString("slot_id"), rows.getString("event"),
+                            rows.getObject("event_time", LocalDateTime.class),
+                            fee == null ? null : fee.longValue()));
+                }
+            }
+            connection.commit();
+            return new Dashboard(occupied, revenue, activity);
+        }
+    }
+
     static NavigableMap<LocalDate, Long> revenue(LocalDate today) throws SQLException {
         NavigableMap<LocalDate, Long> totals = new TreeMap<>();
         try (Connection connection = connect();

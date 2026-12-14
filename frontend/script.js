@@ -34,12 +34,6 @@ function parkingRequest(path, options = {}) {
   return fetch(path, { ...options, headers });
 }
 
-function escapeHtml(text) {
-  return String(text).replace(/[&<>"']/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-  });
-}
-
 function showMessage(text, isError) {
   if (!messageEl) return;
   messageEl.textContent = text;
@@ -345,6 +339,31 @@ function renderBookings() {
   });
 }
 
+function showReceipt(data) {
+  const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
+  const fields = [
+    ["Vehicle number", data.vehicleNumber], ["Vehicle category", data.vehicleType],
+    ["Parking slot", data.slotId], ["Entry time (IST)", data.entryTime],
+    ["Exit time (IST)", data.exitTime], ["Duration", data.durationText],
+    ["Billable hours", data.parkedHours], ["Rate", currency.format(data.hourlyRate) + "/hour"],
+    ["Total fee", currency.format(data.fee)]
+  ];
+  const details = document.getElementById("receipt-details");
+  details.replaceChildren();
+  for (const [label, value] of fields) {
+    const row = document.createElement("div");
+    const term = document.createElement("dt");
+    const detail = document.createElement("dd");
+    term.textContent = label;
+    detail.textContent = value;
+    row.append(term, detail);
+    details.append(row);
+  }
+  receiptEl.showModal();
+}
+
+document.getElementById("print-receipt")?.addEventListener("click", () => window.print());
+
 // POST /api/exit -> fee is calculated on the server, slot is freed there,
 // and on the next loadState() the booking appears under Previous Bookings
 async function checkout(number) {
@@ -356,16 +375,7 @@ async function checkout(number) {
     });
     const data = await res.json();
     if (data.success) {
-      receiptEl.innerHTML =
-        "<strong>Check-out Receipt</strong><br>" +
-        "Registration: " + escapeHtml(data.vehicleNumber) + "<br>" +
-        "Type / Slot: " + escapeHtml(data.vehicleType) + " / " + escapeHtml(data.slotId) + "<br>" +
-        "Entry: " + escapeHtml(data.entryTime) + "<br>" +
-        "Exit: " + escapeHtml(data.exitTime) + "<br>" +
-        "Duration: " + escapeHtml(data.durationText) + " (" + data.parkedHours + " hour(s) billed)<br>" +
-        "Rate: ₹" + data.hourlyRate + "/hour<br>" +
-        "<strong>Fee: ₹" + data.fee + "</strong> - slot " + escapeHtml(data.slotId) + " is now free.";
-      receiptEl.className = "receipt show";
+      showReceipt(data);
       showMessage("Checked out: " + data.vehicleNumber + " (slot " + data.slotId + "), fee ₹" + data.fee + ".", false);
       await loadState();
       showTab("previous"); // the booking has moved to Previous Bookings

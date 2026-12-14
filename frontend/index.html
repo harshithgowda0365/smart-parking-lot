@@ -45,6 +45,40 @@
         <span class="option-arrow" aria-hidden="true">&rarr;</span>
       </a>
     </div>
+    <section class="live-dashboard" aria-labelledby="dashboard-title">
+      <div class="dashboard-heading">
+        <h2 id="dashboard-title">Parking overview</h2>
+        <p id="dashboard-status" role="status">Loading live status…</p>
+      </div>
+      <div class="dashboard-grid">
+        <article class="dashboard-card dashboard-revenue">
+          <h3>Revenue earned so far</h3>
+          <strong id="dashboard-revenue">—</strong>
+          <p>From completed checkouts</p>
+        </article>
+        <article class="dashboard-card">
+          <h3>Parking occupancy</h3>
+          <div class="occupancy-layout">
+            <div class="occupancy-ring" id="occupancy-ring"><div><strong id="dashboard-percent">—</strong><span>Occupied</span></div></div>
+            <dl id="dashboard-counts"></dl>
+          </div>
+        </article>
+        <article class="dashboard-card">
+          <h3>Vehicle category</h3>
+          <div id="dashboard-categories"></div>
+        </article>
+        <article class="dashboard-card dashboard-activity">
+          <h3>Recent activity</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Vehicle type</th><th>Slot</th><th>Activity</th><th>Date and time (IST)</th><th>Fee</th></tr></thead>
+              <tbody id="dashboard-activity"><tr><td colspan="5">Loading activity…</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
+  <script type="module" src="dashboard.js"></script>
 </body>
 </html>

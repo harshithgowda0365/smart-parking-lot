@@ -19,7 +19,18 @@
     <h2>Your Bookings</h2>
     <p><a href="forecast.html">Parking revenue forecast</a></p>
     <div id="message" class="message" role="status" aria-live="polite"></div>
-    <div id="receipt" class="receipt"></div>
+    <dialog id="receipt" class="parking-receipt" aria-labelledby="receipt-title">
+      <div class="receipt-heading">
+        <h2 id="receipt-title">Parking receipt</h2>
+        <form method="dialog"><button class="receipt-close" aria-label="Close receipt">×</button></form>
+      </div>
+      <div class="receipt-brand"><span aria-hidden="true">P</span><strong>Smart Parking Lot</strong></div>
+      <dl id="receipt-details"></dl>
+      <div class="receipt-actions">
+        <form method="dialog"><button class="receipt-close">Close</button></form>
+        <button class="receipt-print" type="button" id="print-receipt">Print receipt</button>
+      </div>
+    </dialog>
 
     <div class="tabs" role="tablist">
       <button type="button" id="tabOngoing" class="tab active">Ongoing Sessions</button>

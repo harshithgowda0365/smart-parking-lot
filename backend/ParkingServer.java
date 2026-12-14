@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.sql.SQLException;
 import java.util.UUID;
+import java.util.StringJoiner;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
@@ -58,6 +59,8 @@ public class ParkingServer {
                     handlePark(ex, owner(ex));
                 } else if ("/api/exit".equals(path) && "POST".equals(method)) {
                     handleExit(ex, owner(ex));
+                } else if ("/api/dashboard".equals(path) && "GET".equals(method)) {
+                    send(ex, 200, "application/json; charset=utf-8", dashboardJson());
                 } else if ("/api/forecast".equals(path) && "GET".equals(method)) {
                     send(ex, 200, "application/json; charset=utf-8", RevenueForecast.forecast());
                 } else {
@@ -154,6 +157,26 @@ public class ParkingServer {
         long minutes = seconds / 60;
         if (minutes < 60) return minutes + " minute(s)";
         return (minutes / 60) + " hour(s) " + (minutes % 60) + " minute(s)";
+    }
+
+    private static String dashboardJson() throws SQLException {
+        ParkingDatabase.Dashboard dashboard = ParkingDatabase.dashboard();
+        StringJoiner categories = new StringJoiner(",", "[", "]");
+        Map<String, String> types = new HashMap<>();
+        for (String[] group : SLOT_GROUPS) {
+            String type = group[1];
+            types.put(group[0], type);
+            categories.add("{\"type\":" + jsonStr(type)
+                    + ",\"occupied\":" + dashboard.occupied().get(type) + ",\"total\":5}");
+        }
+        StringJoiner activity = new StringJoiner(",", "[", "]");
+        for (ParkingDatabase.Activity event : dashboard.activity()) {
+            activity.add("{\"type\":" + jsonStr(types.get(event.slot().substring(0, 1)))
+                    + ",\"slot\":" + jsonStr(event.slot()) + ",\"event\":" + jsonStr(event.event())
+                    + ",\"time\":" + jsonStr(event.time().format(fmt)) + ",\"fee\":" + event.fee() + "}");
+        }
+        return "{\"categories\":" + categories + ",\"revenue\":" + dashboard.revenue()
+                + ",\"activity\":" + activity + "}";
     }
 
     private static String stateJson(UUID owner) throws SQLException {
